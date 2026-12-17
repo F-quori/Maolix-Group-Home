@@ -1,0 +1,167 @@
+<!--
+  Copyright 2026 Maolix Group
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://apache.org
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>案内メニュー | Maolix Group</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: var(--bg-light);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .logo span { color: var(--accent); }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    .page-header { text-align: center; margin-bottom: 3.5rem; }
+    .page-header h1 { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .page-header p { color: var(--text-muted); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: var(--white);
+      padding: 2.25rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .menu-card h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.75rem; }
+    .menu-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .card-link { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
+
+    footer {
+      background-color: var(--primary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: #cbd5e1; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">Maolix <span>Group</span></a>
+      <a href="../index.html" class="back-link">&larr; トップページへ戻る</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>ABOUT MENU</h1>
+      <p>Maolix Group 関連部門・プロジェクト案内</p>
+    </div>
+
+    <div class="menu-grid">
+      <a href="maolix.html" class="menu-card">
+        <div>
+          <span class="tag">CORE / GROUP</span>
+          <h2>Maolix について</h2>
+          <p>Maolix Groupの理念、組織体制、沿革およびメディア・運営基盤について紹介します。</p>
+        </div>
+        <span class="card-link">詳細を見る &rarr;</span>
+      </a>
+
+      <a href="quori.html" class="menu-card">
+        <div>
+          <span class="tag">SYSTEM / OS</span>
+          <h2>Quori プロジェクト</h2>
+          <p>独自アーキテクチャとローカルAI統合を追求するカスタムシステム・OS開発部門の紹介です。</p>
+        </div>
+        <span class="card-link">詳細を見る &rarr;</span>
+      </a>
+
+      <a href="geython.html" class="menu-card">
+        <div>
+          <span class="tag">DEV / ENGINE</span>
+          <h2>Geython プロジェクト</h2>
+          <p>Pythonエコシステムや開発ツール・フレームワークに関する取り組みを掲載しています。</p>
+        </div>
+        <span class="card-link">詳細を見る &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Maolix Group. Licensed under the <a href="https://apache.org" target="_blank" rel="noopener noreferrer">Apache License, Version 2.0</a>.</p>
+  </footer>
+
+</body>
+</html>
