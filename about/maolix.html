@@ -1,0 +1,108 @@
+<!--
+  Copyright 2026 Maolix Group
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://apache.org
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maolix について | Maolix Group</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #3b82f6;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text-main);
+      line-height: 1.7;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    header { border-bottom: 1px solid #e2e8f0; }
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+
+    main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 4rem 1.5rem; }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.25rem; color: var(--primary); margin-bottom: 1.5rem; }
+    .lead { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 3rem; }
+    h2 { font-size: 1.4rem; color: var(--primary); border-left: 4px solid var(--accent); padding-left: 0.75rem; margin: 2.5rem 0 1rem; }
+    p { margin-bottom: 1rem; }
+
+    footer {
+      background-color: var(--primary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: #cbd5e1; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">Maolix <span>Group</span></a>
+      <div class="nav-links">
+        <a href="menu.html">&larr; 案内メニュー</a>
+        <a href="../index.html">トップ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">CORE / GROUP</span>
+    <h1>CEO Maolix について</h1>
+    <p class="lead">Maolix Groupの中核となる組織ビジョンおよび情報発信・技術開発の基盤及び、CEO Maolixについてご紹介します。</p>
+
+    <h2>ミッション・理念</h2>
+    <p>確かな情報発信と独自技術の開発を通じて、新しいデジタル体験と価値を創出することを目的としています。</p>
+
+    <h2>主な活動領域</h2>
+    <p>情報メディアの企画・運営をはじめ、グループ傘下の「アへヨ急行高速鉄道」「真織情報局」「Rewa製菓」の統括および技術連携を行っています。</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Maolix Group. Licensed under the <a href="https://apache.org" target="_blank" rel="noopener noreferrer">Apache License, Version 2.0</a>.</p>
+  </footer>
+</body>
+</html>
