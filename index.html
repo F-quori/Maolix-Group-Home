@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maolix Group | 公式サイト</title>
+  <script>
+    // URLに「?redirect=true」がついている場合のみ /about/menu.html へ自動リダイレクト
+    // （無条件でリダイレクトしたい場合は if文 を外して window.location.href = "/about/menu.html"; だけにしてください）
+    if (window.location.search.includes('redirect=true')) {
+      window.location.href = '/about/menu.html';
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      color: var(--white);
+      padding: 6rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* 共通セクション */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* 事業内容・社員紹介カード */
+    .bg-light {
+      background-color: var(--bg-light);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 上層社員紹介用スタイル */
+    .exec-card {
+      text-align: center;
+    }
+
+    .exec-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1.25rem;
+      border: 3px solid #eff6ff;
+    }
+
+    .exec-role {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .exec-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    /* お知らせ */
+    .news-list {
+      max-width: 800px;
+      margin: 0 auto;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .news-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: baseline;
+    }
+
+    .news-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-width: 100px;
+    }
+
+    .news-title {
+      font-weight: 500;
+    }
+
+    /* グループ概要テーブル */
+    .info-table {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      border-collapse: collapse;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .info-table th {
+      width: 30%;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .center-action {
+      text-align: center;
+    }
+
+    /* フッター */
+    footer {
+      background-color: var(--primary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer .logo {
+      color: var(--white);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-container { flex-direction: column; gap: 0.75rem; }
+      nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+      .news-item { flex-direction: column; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Maolix <span>Group</span></a>
+      <nav>
+        <ul>
+          <li><a href="#business">事業内容</a></li>
+          <li><a href="#executives">上層社員紹介</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#about">グループ概要</a></li>
+          <li><a href="/about/menu.html" style="color: var(--accent);">案内メニュー &rarr;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>次世代の情報と価値を創造する</h1>
+      <p>Maolix Groupは、メディア・テクノロジー・ネットワークの力で、新しい体験と確かな情報を社会へ届けます。</p>
+      <div class="btn-group">
+        <a href="#business" class="btn">事業内容を見る</a>
+        <a href="/about/menu.html" class="btn btn-outline">グループ案内メニューへ移動</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事業内容 -->
+  <section id="business" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">BUSINESS</h2>
+      <p class="section-subtitle">グループ主要事業</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">MEDIA</span>
+          <h3>情報メディア事業</h3>
+          <p>最新ニュースや専門性の高いコンテンツを発信し、信頼できる情報プラットフォームを運営しています。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">TECHNOLOGY</span>
+          <h3>デジタル・システム開発</h3>
+          <p>Webサービスや各種ソフトウェアの企画・開発を通じて、快適なデジタル環境を構築します。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">NETWORK</span>
+          <h3>コミュニティ・連携事業</h3>
+          <p>グループ各部門やパートナーとの連携を強化し、多角的なプロジェクトを推進しています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 上層社員紹介 -->
+  <section id="executives">
+    <div class="container">
+      <h2 class="section-title">LEADERSHIP</h2>
+      <p class="section-subtitle">上層社員紹介</p>
+      <div class="grid-3">
+        <div class="card exec-card">
+          <div class="exec-avatar">代表</div>
+          <div class="exec-role">代表取締役 / グループ統括</div>
+          <div class="exec-name">氏名を入力</div>
+          <p>Maolix Group全体の経営戦略および新規プロジェクトの統括を担当。</p>
+        </div>
+        <div class="card exec-card">
+          <div class="exec-avatar">役員</div>
+          <div class="exec-role">取締役 / メディア部門長</div>
+          <div class="exec-name">氏名を入力</div>
+          <p>情報発信プラットフォームの運営およびコンテンツ品質管理を統括。</p>
+        </div>
+        <div class="card exec-card">
+          <div class="exec-avatar">役員</div>
+          <div class="exec-role">取締役 / 技術・開発統括</div>
+          <div class="exec-name">氏名を入力</div>
+          <p>Webシステム・インフラ構築およびグループ全体の技術基盤を推進。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section id="news" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">NEWS</h2>
+      <p class="section-subtitle">最新情報</p>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="news-date">2026.12.17</span>
+          <span class="news-title">Maolix Group 公式サイトを公開しました。</span>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.11.01</span>
+          <span class="news-title">グループ体制およびブランドガイドラインを更新しました。</span>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.10.15</span>
+          <span class="news-title">新規デジタルプラットフォームの提供を開始しました。</span>
+        </div>
